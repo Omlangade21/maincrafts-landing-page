@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MainCrafts Technology — Build Smarter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>"/>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <div class="logo-mark">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="url(#lg)" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+            <polygon points="14,7 21,11 21,17 14,21 7,17 7,11" fill="rgba(255,255,255,0.08)"/>
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="28" y2="28">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">MainCrafts</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home"     class="nav-link" data-nav>Home</a>
+        <a href="#features" class="nav-link" data-nav>Features</a>
+        <div class="nav-dropdown" id="servicesDropdown">
+          <button class="nav-link dropdown-toggle" id="servicesToggle" aria-haspopup="true" aria-expanded="false">
+            Services <svg class="chevron-icon" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div class="dropdown-menu" id="dropdownMenu" role="menu">
+            <div class="dropdown-inner">
+              <a href="#services" class="dropdown-item" role="menuitem">
+                <span class="di-icon">🌐</span>
+                <span class="di-text"><strong>Web Development</strong><small>Modern full-stack apps</small></span>
+              </a>
+              <a href="#services" class="dropdown-item" role="menuitem">
+                <span class="di-icon">📱</span>
+                <span class="di-text"><strong>App Development</strong><small>iOS, Android &amp; cross-platform</small></span>
+              </a>
+              <a href="#services" class="dropdown-item" role="menuitem">
+                <span class="di-icon">🎨</span>
+                <span class="di-text"><strong>UI/UX Design</strong><small>Research-led interfaces</small></span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="#contact" class="nav-link" data-nav>Contact</a>
+
+        <div class="theme-toggle" aria-label="Theme controls">
+          <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.6A8.5 8.5 0 1 1 11.4 3a6.8 6.8 0 0 0 9.6 9.6Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <a href="#contact" class="btn btn-primary nav-cta">Apply Now</a>
+      </nav>
+
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <svg class="ham-icon" viewBox="0 0 24 24" fill="none">
+          <line class="ham-l1" x1="3" y1="6"  x2="21" y2="6"  stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <line class="ham-l2" x1="3" y1="12" x2="21" y2="12" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <line class="ham-l3" x1="3" y1="18" x2="21" y2="18" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <div class="mobile-menu">
+      <a href="#home"     class="mobile-link">Home</a>
+      <a href="#features" class="mobile-link">Features</a>
+      <div class="mobile-services-group">
+        <button class="mobile-link mobile-services-toggle" id="mobileServicesToggle">
+          Services <span class="mobile-chevron">▾</span>
+        </button>
+        <div class="mobile-sub" id="mobileSub">
+          <a href="#services" class="mobile-sub-link">🌐 Web Development</a>
+          <a href="#services" class="mobile-sub-link">📱 App Development</a>
+          <a href="#services" class="mobile-sub-link">🎨 UI/UX Design</a>
+        </div>
+      </div>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="#contact" class="btn btn-primary mobile-cta">Apply Now</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <!-- Particle canvas -->
+    <canvas class="particle-canvas" id="particleCanvas"></canvas>
+
+    <!-- Animated floating blobs -->
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <div class="blob b3" aria-hidden="true"></div>
+
+    <!-- Floating shapes -->
+    <div class="shapes-layer" aria-hidden="true">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+      <div class="shape shape-6"></div>
+    </div>
+
+
+    <!-- Gradient orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge reveal-up" data-delay="0">
+          <span class="badge-dot"></span>
+          Trusted by 150+ businesses worldwide
+        </div>
+
+        <h1 class="hero-heading">
+          <span class="reveal-up" data-delay="100">Build Smarter</span>
+          <span class="reveal-up gradient-text" data-delay="200">with MainCrafts 🚀</span>
+        </h1>
+
+        <p class="hero-sub reveal-up" data-delay="300">
+          We craft modern web &amp; mobile solutions for businesses<br class="br-hide"/>
+          that want to lead — not chase.
+        </p>
+
+        <div class="hero-actions reveal-up" data-delay="400">
+          <a href="#contact" class="btn btn-primary magnetic">
+            <span>Apply Now</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#features" class="btn btn-ghost">
+            See What We Do
+            <span class="ghost-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="hero-stats reveal-up" data-delay="500">
+          <div class="stat">
+            <span class="stat-number" data-count="150">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Projects Shipped</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat">
+            <span class="stat-number" data-count="98">0</span><span class="stat-plus">%</span>
+            <span class="stat-label">Client Satisfaction</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat">
+            <span class="stat-number">5</span><span class="stat-plus">★</span>
+            <span class="stat-label">Average Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero mockup -->
+      <div class="hero-mockup reveal-right" data-delay="200">
+        <div class="mockup-window">
+          <div class="mockup-bar">
+            <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+            <div class="mockup-url">maincrafts.tech</div>
+          </div>
+          <div class="mockup-body">
+            <div class="code-line"><span class="c-purple">const</span> <span class="c-blue">app</span> = <span class="c-green">MainCrafts</span>();</div>
+            <div class="code-line"><span class="c-purple">app</span>.<span class="c-cyan">launch</span>(<span class="c-amber">'production'</span>);</div>
+            <div class="code-line code-blink"><span class="c-muted">// ✓ Deployed in 2.3s</span></div>
+            <div class="mockup-metrics">
+              <div class="metric"><div class="metric-bar" style="--w:92%"></div><span>Performance 92</span></div>
+              <div class="metric"><div class="metric-bar" style="--w:100%"></div><span>Accessibility 100</span></div>
+              <div class="metric"><div class="metric-bar" style="--w:95%"></div><span>Best Practices 95</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating badges -->
+        <div class="badge-float badge-f1">
+          <span>⚡</span> 0.8s Load Time
+        </div>
+        <div class="badge-float badge-f2">
+          <span>🔒</span> SSL Secured
+        </div>
+        <div class="badge-float badge-f3">
+          <span>📈</span> +340% Traffic
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator reveal-up" data-delay="700">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag sr-item">Why MainCrafts</span>
+        <h2 class="section-title sr-item">Built different,<br/>by design.</h2>
+        <p class="section-sub sr-item">Every product we ship is fast, safe, and ready to scale with your ambitions.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card sr-card" data-sr-delay="0">
+          <div class="fc-glow"></div>
+          <div class="feature-icon-wrap"><div class="feature-icon">⚡</div></div>
+          <h3 class="feature-title">Lightning Fast</h3>
+          <p class="feature-desc">Optimized websites that load in milliseconds — because every second of speed is a second of trust.</p>
+          <div class="fc-bottom"><span class="fc-tag">&lt;100ms TTFB</span></div>
+        </div>
+        <div class="feature-card sr-card" data-sr-delay="80">
+          <div class="fc-glow"></div>
+          <div class="feature-icon-wrap"><div class="feature-icon">📱</div></div>
+          <h3 class="feature-title">Fully Responsive</h3>
+          <p class="feature-desc">Works flawlessly on every device. Phone, tablet, or desktop — always pixel-perfect.</p>
+          <div class="fc-bottom"><span class="fc-tag">All Viewports</span></div>
+        </div>
+        <div class="feature-card sr-card" data-sr-delay="160">
+          <div class="fc-glow"></div>
+          <div class="feature-icon-wrap"><div class="feature-icon">🔒</div></div>
+          <h3 class="feature-title">Fort Knox Secure</h3>
+          <p class="feature-desc">Security-first development baked in from day one — not patched on at the end as an afterthought.</p>
+          <div class="fc-bottom"><span class="fc-tag">SOC 2 Ready</span></div>
+        </div>
+        <div class="feature-card sr-card" data-sr-delay="240">
+          <div class="fc-glow"></div>
+          <div class="feature-icon-wrap"><div class="feature-icon">🚀</div></div>
+          <h3 class="feature-title">Infinitely Scalable</h3>
+          <p class="feature-desc">Architecture built for the future. Handle your next 10× without breaking a sweat.</p>
+          <div class="fc-bottom"><span class="fc-tag">Cloud Native</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag sr-item">What We Do</span>
+        <h2 class="section-title sr-item">Services that<br/>move the needle.</h2>
+        <p class="section-sub sr-item">From concept to launch — we own the entire product lifecycle.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card sr-card" data-sr-delay="0">
+          <div class="sc-number">01</div>
+          <div class="sc-icon">🌐</div>
+          <h3>Web Development</h3>
+          <p>Full-stack web apps built with modern frameworks, deployed for speed and reliability at any scale.</p>
+          <a href="#contact" class="sc-link">Start a project <span>→</span></a>
+          <div class="sc-shine"></div>
+        </div>
+        <div class="service-card sr-card featured" data-sr-delay="100">
+          <div class="sc-popular">⭐ Most Popular</div>
+          <div class="sc-number">02</div>
+          <div class="sc-icon">📱</div>
+          <h3>App Development</h3>
+          <p>Native and cross-platform mobile apps that users actually love to open every single day.</p>
+          <a href="#contact" class="sc-link">Start a project <span>→</span></a>
+          <div class="sc-shine"></div>
+        </div>
+        <div class="service-card sr-card" data-sr-delay="200">
+          <div class="sc-number">03</div>
+          <div class="sc-icon">🎨</div>
+          <h3>UI/UX Design</h3>
+          <p>Design systems and interfaces rooted in user research — simultaneously beautiful and intuitive.</p>
+          <a href="#contact" class="sc-link">Start a project <span>→</span></a>
+          <div class="sc-shine"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="stats">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag sr-item">Momentum</span>
+        <h2 class="section-title sr-item">Built to perform, designed to convert.</h2>
+        <p class="section-sub sr-item">Real outcomes from teams who care about speed, UX, and shipping.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card sr-card" data-sr-delay="0">
+          <div class="stat-card-glow" aria-hidden="true"></div>
+          <div class="stat-big"><span class="count" data-count="120">0</span><span class="count-suffix">+</span></div>
+          <div class="stat-label">Products Delivered</div>
+          <div class="stat-meta">Across web, mobile & UI systems</div>
+        </div>
+
+        <div class="stat-card sr-card" data-sr-delay="120">
+          <div class="stat-card-glow" aria-hidden="true"></div>
+          <div class="stat-big"><span class="count" data-count="98">0</span><span class="count-suffix">%</span></div>
+          <div class="stat-label">Client Retention</div>
+          <div class="stat-meta">Because we keep promises</div>
+        </div>
+
+        <div class="stat-card sr-card" data-sr-delay="200">
+          <div class="stat-card-glow" aria-hidden="true"></div>
+          <div class="stat-big"><span class="count" data-count="2.3">0</span><span class="count-suffix">s</span></div>
+          <div class="stat-label">Typical Launch Time</div>
+          <div class="stat-meta">Prototype → production-ready</div>
+        </div>
+
+        <div class="stat-card sr-card" data-sr-delay="280">
+          <div class="stat-card-glow" aria-hidden="true"></div>
+          <div class="stat-big"><span class="count" data-count="350">0</span><span class="count-suffix">%</span></div>
+          <div class="stat-label">Avg. Growth Lift</div>
+          <div class="stat-meta">From UX + performance improvements</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag sr-item">How We Build Products</span>
+        <h2 class="section-title sr-item">A proven process that takes ideas from concept to launch.</h2>
+        <p class="section-sub sr-item">A clear, step-by-step workflow designed for quality, speed, and long-term maintainability.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <article class="t-card sr-card" data-sr-delay="0">
+          <div class="t-top">
+            <div class="t-avatar" aria-hidden="true">1</div>
+            <div>
+              <h3 class="t-name">Discovery</h3>
+              <p class="t-role">Understand goals, users, and requirements.</p>
+            </div>
+          </div>
+          <p class="t-quote">We align on success metrics and define the scope so every decision has a purpose.</p>
+        </article>
+
+        <article class="t-card sr-card" data-sr-delay="120">
+          <div class="t-top">
+            <div class="t-avatar" aria-hidden="true">2</div>
+            <div>
+              <h3 class="t-name">Design</h3>
+              <p class="t-role">Create intuitive UI/UX and wireframes.</p>
+            </div>
+          </div>
+          <p class="t-quote">We craft user flows, responsive layouts, and polished interfaces that feel natural.</p>
+        </article>
+
+        <article class="t-card sr-card" data-sr-delay="240">
+          <div class="t-top">
+            <div class="t-avatar" aria-hidden="true">3</div>
+            <div>
+              <h3 class="t-name">Development</h3>
+              <p class="t-role">Build responsive, scalable, high-performance applications.</p>
+            </div>
+          </div>
+          <p class="t-quote">We develop with clean architecture, performance best practices, and production readiness.</p>
+        </article>
+
+        <article class="t-card sr-card" data-sr-delay="360">
+          <div class="t-top">
+            <div class="t-avatar" aria-hidden="true">4</div>
+            <div>
+              <h3 class="t-name">Launch &amp; Support</h3>
+              <p class="t-role">Deploy, monitor, optimize, and maintain the product.</p>
+            </div>
+          </div>
+          <p class="t-quote">We ensure smooth releases, track performance, and continuously improve over time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag sr-item">FAQ</span>
+        <h2 class="section-title sr-item">Questions, answered.</h2>
+        <p class="section-sub sr-item">Everything you need to know before we start building.</p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-accordion" id="faqAccordion">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faqA1">
+              <span>What’s your development process?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faqA1" role="region" aria-label="What’s your development process?">
+              <div class="faq-a-inner">We align on goals → prototype the UX → build with clean architecture → iterate with real feedback → launch with performance checks.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faqA2">
+              <span>Can you help with both UI/UX and engineering?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faqA2" role="region" aria-label="Can you help with both UI/UX and engineering?">
+              <div class="faq-a-inner">Yes. We ship complete experiences — from design systems and wireframes to production-grade UI and integrations.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faqA3">
+              <span>Do you support dark mode and accessibility?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faqA3" role="region" aria-label="Do you support dark mode and accessibility?">
+              <div class="faq-a-inner">Absolutely. We design and implement for theme consistency, keyboard navigation, and readable contrast from day one.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faqA4">
+              <span>How fast can you deliver a first version?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faqA4" role="region" aria-label="How fast can you deliver a first version?">
+              <div class="faq-a-inner">Most projects reach a usable first milestone in 1–2 weeks, depending on scope and approvals.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faqA5">
+              <span>What do you need from us to start?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faqA5" role="region" aria-label="What do you need from us to start?">
+              <div class="faq-a-inner">A clear brief, target users, success metrics, and any existing brand/design assets. If you don’t have them, we’ll help define them.</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faqA6">
+              <span>Do you offer ongoing support after launch?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faqA6" role="region" aria-label="Do you offer ongoing support after launch?">
+              <div class="faq-a-inner">Yes. We can support with improvements, new features, monitoring, and performance optimization.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-side sr-card" data-sr-delay="160">
+          <div class="faq-side-inner">
+            <div class="section-tag">Ready to ship?</div>
+            <h3 class="faq-side-title">Let’s build something premium.</h3>
+            <p class="faq-side-sub">Tell us what you’re building — we’ll respond within 24 hours.</p>
+            <a href="#contact" class="btn btn-primary faq-cta magnetic">Apply Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="social-proof">
+    <div class="section-container">
+      <p class="trust-label sr-item">Trusted by teams at</p>
+      <div class="trust-logos sr-item">
+        <div class="trust-logo">Stripe</div>
+        <div class="trust-logo">Notion</div>
+        <div class="trust-logo">Vercel</div>
+        <div class="trust-logo">Linear</div>
+        <div class="trust-logo">Loom</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-container">
+      <div class="contact-glass sr-item">
+        <div class="contact-glow"></div>
+        <div class="contact-left">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="contact-title">Ready to build<br/>something great?</h2>
+          <p class="section-sub" style="text-align:left;max-width:none;margin:0 0 2rem">
+            Tell us about your project. We'll respond within 24 hours.
+          </p>
+          <div class="contact-info">
+            <div class="ci-item">
+              <div class="ci-icon">📧</div>
+              <span>hello@maincrafts.tech</span>
+            </div>
+            <div class="ci-item">
+              <div class="ci-icon">📍</div>
+              <span>Mumbai, India</span>
+            </div>
+            <div class="ci-item">
+              <div class="ci-icon">⏱</div>
+              <span>Response within 24 hours</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-right">
+          <div class="form-group">
+            <label class="form-label" for="inputName">Your Name</label>
+            <input type="text" class="form-input" placeholder="John Doe" id="inputName" required/>
+            <span class="form-error" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputEmail">Email Address</label>
+            <input type="email" class="form-input" placeholder="john@company.com" id="inputEmail" required/>
+            <span class="form-error" id="emailError"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputMsg">Tell us about your project</label>
+            <textarea class="form-input form-textarea" placeholder="We're looking to build…" id="inputMsg" required></textarea>
+            <span class="form-error" id="msgError"></span>
+          </div>
+          <button class="btn btn-primary full-width" id="applyBtn" type="button">
+            <span id="btnLabel">Apply Now</span>
+            <svg id="btnArrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+            <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="url(#flg)"/>
+            <defs><linearGradient id="flg" x1="0" y1="0" x2="28" y2="28"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+          </svg>
+          MainCrafts Technology
+        </a>
+        <p class="footer-tagline">Building smarter digital futures.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+      <p class="footer-copy">© 2025 MainCrafts Technology. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
